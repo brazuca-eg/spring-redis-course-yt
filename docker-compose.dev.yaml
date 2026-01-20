@@ -3,20 +3,24 @@ services:
     image: postgres:17.6
     restart: on-failure
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
-    mem_limit: 128m
+    shm_size: 256mb # Important for parallel vacuum/index builds
+    deploy:
+      resources:
+        limits:
+          memory: 2g
 
   redis:
     image: redis:8.2.1
     restart: on-failure
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
 
