@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  data:
+    redis:
+      ssl:
+        enabled: false
+  cache:
+    type: redis
+
+ranking:
+  views:
+    ttl: 2d
+
+rate-limit:
+  enabled: false
+  limit: 10
+  window-size: 60s

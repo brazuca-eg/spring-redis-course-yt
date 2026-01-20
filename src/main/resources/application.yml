@@ -52,3 +52,7 @@ rate-limit:
   enabled: ${RATE_LIMIT_ENABLED:true}
   limit: ${RATE_LIMIT_LIMIT:10}
   window-size: ${RATE_LIMIT_WINDOW_SIZE:60s}
+
+ranking:
+  views:
+    ttl: ${RANKING_VIEWS_TTL:2d}
